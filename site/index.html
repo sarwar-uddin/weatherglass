@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Weatherglass: a weather instrument for Android</title>
+<meta name="description" content="Weatherglass is a free Android weather app: forecast model agreement, air quality against WHO and Bangladesh limits, wet-bulb heat stress and 86 years of climate history, on a black glass dial. No ads, no tracking.">
+<meta name="theme-color" content="#070708">
+<meta property="og:title" content="Weatherglass: read the air">
+<meta property="og:description" content="A weather instrument for Android: model consensus, air quality, wet-bulb heat and climate history since 1940. No ads, no tracking.">
+<meta property="og:image" content="https://sarwaruddin.com/weatherglass/assets/icon-192.png">
+<meta property="og:url" content="https://sarwaruddin.com/weatherglass/">
+<link rel="icon" href="assets/icon-weatherglass.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/icon-192.png">
+<link rel="preload" href="assets/fonts/plex_sans_regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="bar">
+  <a class="home" href="https://sarwaruddin.com/">← sarwaruddin.com</a>
+  <nav>
+    <a href="#screens">Screens</a>
+    <a href="#install">Install</a>
+    <a href="https://github.com/sarwar-uddin/weatherglass">Source</a>
+  </nav>
+</header>
+
+<main>
+
+<section class="hero">
+  <div class="hero-text">
+    <h1><img src="assets/wordmark.svg" alt="Weatherglass" width="800" height="220"></h1>
+    <p class="lede">A weather instrument for Android. It shows what the forecast models say, how far they agree, what is in the air you breathe, and how today compares with every year since 1940, on a black glass dial built to be read at a glance.</p>
+    <p class="sub">Made first for Bangladesh and South Asia, where heat, humidity, monsoon rain and dirty air matter more than a sun icon. It works anywhere.</p>
+    <div class="actions">
+      <a class="btn primary" href="https://fdroid.link/#https://sarwaruddin.com/fdroid/repo?fingerprint=DD7AF3697FA9B2C0F8B597DBA1B9172F5A7D5353F5385E733A6813480B7B6F32">Get it on F-Droid</a>
+      <a class="btn" href="https://github.com/sarwar-uddin/weatherglass/releases/latest">Download APK</a>
+    </div>
+    <p class="meta">Free software, GPL-3.0 · Android 8.0+ · 2.6 MB · no ads, no trackers</p>
+  </div>
+
+  <figure class="glass">
+    <button class="dial" id="dial" type="button" aria-label="Tap the glass">
+      <img src="assets/dial.svg" alt="Weatherglass dial" width="440" height="440">
+    </button>
+    <figcaption id="dial-caption">
+      <span class="k">Dhaka, live</span>
+      <span class="reading" id="reading">— hPa</span>
+      <span class="tend" id="tend">Reading the air…</span>
+      <span class="hint">Crimson hand: pressure now. Silver hand: three hours ago. Tap the glass.</span>
+    </figcaption>
+  </figure>
+</section>
+
+<section id="screens" class="screens">
+  <h2>On the phone</h2>
+  <div class="strip" tabindex="0" aria-label="Screenshots, scroll sideways">
+    <figure><img src="assets/screens/now.webp" alt="Now tab: temperature over a live sky, next-hours rain and the meteogram" width="720" height="1600" loading="lazy"><figcaption>Now</figcaption></figure>
+    <figure><img src="assets/screens/week.webp" alt="Week tab: 16-day range bars and model consensus" width="720" height="1600" loading="lazy"><figcaption>Week</figcaption></figure>
+    <figure><img src="assets/screens/air.webp" alt="Air tab: US AQI and each pollutant against WHO and Bangladesh limits" width="720" height="1600" loading="lazy"><figcaption>Air</figcaption></figure>
+    <figure><img src="assets/screens/sky.webp" alt="Sky tab: sun, moon phase and day length" width="720" height="1600" loading="lazy"><figcaption>Sky</figcaption></figure>
+    <figure><img src="assets/screens/past.webp" alt="Past tab: today's high against every year since 1940" width="720" height="1600" loading="lazy"><figcaption>Past</figcaption></figure>
+    <figure class="wide"><img src="assets/screens/widget.webp" alt="Home-screen widgets in the black-glass style" width="720" height="1000" loading="lazy"><figcaption>Widgets</figcaption></figure>
+    <figure class="wide"><img src="assets/screens/share.webp" alt="Share card: today's reading as an image with its source" width="1080" height="1350" loading="lazy"><figcaption>Share card</figcaption></figure>
+  </div>
+</section>
+
+<section class="features">
+  <h2>What it reads</h2>
+  <div class="cards">
+    <article class="card">
+      <h3>Model consensus</h3>
+      <p>ECMWF, GFS, ICON, GEM and JMA side by side for each day, with the spread and whether they agree on rain. You can see when the forecast is solid and when it is a guess.</p>
+      <p class="eg">Models agree through Friday; spread widens to 3° by Saturday.</p>
+    </article>
+    <article class="card">
+      <h3>The air, measured honestly</h3>
+      <p>US AQI, then PM2.5, PM10, NO₂, O₃, SO₂, CO and dust, each held against the WHO guideline and Bangladesh's national standard. Not just one coloured number.</p>
+      <p class="eg">135 US AQI. PM2.5 6.4× WHO 24-h.</p>
+    </article>
+    <article class="card">
+      <h3>Heat that's dangerous, not just hot</h3>
+      <p>Wet-bulb temperature and heat index, and a planner that finds the safest hours of the day for hard outdoor work.</p>
+      <p class="eg">Wet-bulb 29°. Very high: limit exertion outdoors.</p>
+    </article>
+    <article class="card">
+      <h3>86 years of context</h3>
+      <p>Today's forecast high against every year since 1940 from ERA5 reanalysis: record high, record low, the 1991–2020 normal and the trend per decade.</p>
+      <p class="eg">41st coolest of 87 years.</p>
+    </article>
+    <article class="card">
+      <h3>Meteogram and thunder</h3>
+      <p>Temperature, dew point, humidity, rain and pressure on one chart you drag to read any hour. Storm energy (CAPE) for the kalbaishakhi season, and a 3-hour pressure tendency.</p>
+      <p class="eg">Pressure falling 3.2 hPa / 3 h.</p>
+    </article>
+    <article class="card">
+      <h3>Runs on modest phones</h3>
+      <p>Tuned on a budget Unisoc handset with a 720p screen. No blur, no heavy animation. Home-screen widgets and shareable cards in the same black glass.</p>
+      <p class="eg">If it runs well there, it runs well anywhere.</p>
+    </article>
+  </div>
+</section>
+
+<section class="name">
+  <div class="name-text">
+    <h2>Why “Weatherglass”</h2>
+    <p>It is the old household word for a barometer: the round dial in the hall with Stormy, Rain, Change, Fair and Very Dry across its face, the one you tapped on the way out to see which way the hand moved. In the 1860s Admiral Robert FitzRoy, head of Britain's new Meteorological Department, pushed for public barometers in harbours and fishing villages so crews could check the glass before putting to sea.</p>
+    <p>The dial up top is one. The silver set-hand marks the earlier reading and the crimson hand the current one; the gap between them is the tendency, and the tendency is what a weatherglass is for. Here it reads Dhaka's sea-level pressure from Open-Meteo, live.</p>
+  </div>
+</section>
+
+<section class="pair">
+  <article class="card">
+    <h3>Privacy</h3>
+    <p>No account, no ads, no analytics, no crash reporting, no tracking libraries. There is no Weatherglass server.</p>
+    <ul>
+      <li>For a forecast the app sends a place's coordinates to Open-Meteo. Your current location is rounded to about 1 km first.</li>
+      <li>Place searches go to Open-Meteo's geocoding service.</li>
+      <li>Saved places and settings stay on the phone.</li>
+      <li>Permissions: approximate location (optional) and internet.</li>
+    </ul>
+  </article>
+  <article class="card warn">
+    <h3>Not a warning service</h3>
+    <p>Weatherglass shows what forecast models and reanalyses say. It does not issue warnings. For cyclones, floods, heatwaves and other severe weather, follow your national meteorological service: in Bangladesh, the <a href="https://www.bmd.gov.bd/">Bangladesh Meteorological Department</a>.</p>
+  </article>
+</section>
+
+<section id="install" class="install">
+  <h2>Install</h2>
+  <ol class="steps">
+    <li><span class="n">1</span><div><strong>F-Droid (gets updates).</strong> Install <a href="https://f-droid.org/">F-Droid</a>, Droid-ify or Neo Store, then add my repository: <a href="https://fdroid.link/#https://sarwaruddin.com/fdroid/repo?fingerprint=DD7AF3697FA9B2C0F8B597DBA1B9172F5A7D5353F5385E733A6813480B7B6F32">one tap on the phone</a>, or scan the QR code on <a href="https://sarwaruddin.com/fdroid/">sarwaruddin.com/fdroid</a>. Weatherglass shows up in the list.</div></li>
+    <li><span class="n">2</span><div><strong>Or the APK.</strong> Download it from <a href="https://github.com/sarwar-uddin/weatherglass/releases/latest">GitHub Releases</a> and open it. You'll need to allow installs from your browser or file manager.</div></li>
+    <li><span class="n">3</span><div><strong>Or build it.</strong> JDK 21 and Android SDK 37.2, then <code>./gradlew assembleRelease</code>. Instructions in the <a href="https://github.com/sarwar-uddin/weatherglass#build">README</a>.</div></li>
+  </ol>
+  <p class="fine">Signing certificate SHA-256 begins <code>6858dcb5</code>. Every release is signed with the same key.</p>
+</section>
+
+</main>
+
+<footer>
+  <p>Forecasts, air quality and climate history: <a href="https://open-meteo.com/">Open-Meteo.com</a> (CC BY 4.0), with model data from ECMWF, DWD, NOAA, ECCC and JMA; air quality from Copernicus CAMS; history from ERA5, Copernicus C3S (contains modified Copernicus information). Type: IBM Plex Sans and Mono, <a href="assets/fonts/OFL.txt">SIL OFL 1.1</a>.</p>
+  <p>Weatherglass is free software under the <a href="https://github.com/sarwar-uddin/weatherglass/blob/main/LICENSE">GNU GPL v3.0</a>. Made by <a href="https://sarwaruddin.com/">Sarwar Uddin</a> in Dhaka.</p>
+</footer>
+
+<script src="dial.js" defer></script>
+</body>
+</html>
